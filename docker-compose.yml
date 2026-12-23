@@ -27,5 +27,9 @@ services:
   analytics:
     build: ./analytics
     ports: ["127.0.0.1:8000:8000"]
+  web:
+    build: ./web
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
 volumes:
   dbdata:
