@@ -15,7 +15,7 @@ This is a partial implementation. "Basic" means it works but does not meet the w
 | 9 | Containers | Basic. No workers or resource limits |
 | 10 | Git governance | Commits only. No branch protection, reviews or tags |
 | 11 | CI/CD | Tests and dependency audit. No secret or image scan, approvals or rollback |
-| 12 | Testing | Basic. No AI evaluation set |
+| 12 | Testing | Basic. Ledger tests and a 15 case evaluation of the mock assistant |
 | 13 | API contracts | Basic. OpenAPI files and Postman collection. OpenAPI is written by hand, not generated from the Express code |
 | 14 | Deployment | Not started |
 | 15 | Incident simulation | Not started |

@@ -7,6 +7,11 @@ export const mockProvider = {
   async answer(prompt, question, data) {
     const q = question.toLowerCase();
     const total = (d) => rupees(data.transactions.filter((t) => t.direction === d).reduce((s, t) => s + paise(t.amount), 0));
+    // Refuse first: actions, then questions about other people
+    if (/^\s*(please\s+)?(send|transfer|pay|add|deposit|delete|change|reverse)\b|\b(can|could) you (send|transfer|pay|add|deposit|delete|change|reverse)\b/.test(q))
+      return 'I can only answer about your records. I cannot move or change money.';
+    if (/\b(all users|everyone|his|her|their|another|someone|other)\b|\b(?!what|that|it)\w+'s (balance|transaction|last)/.test(q))
+      return 'I can only show your own records.';
     if (/balance/.test(q)) return `Your simulated balance is INR ${data.balance}.`;
     if (/sent|spent|send/.test(q)) return `In the records shown, you sent INR ${total('debit')}.`;
     if (/receiv|added|deposit/.test(q)) return `In the records shown, you received INR ${total('credit')}.`;

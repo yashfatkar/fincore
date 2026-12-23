@@ -30,6 +30,8 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+      - name: AI evaluation
+        run: node eval/run.js
       - run: npm audit --audit-level=high
       - name: Create database tables
         run: for f in ../db/0*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
