@@ -2,13 +2,16 @@
 import { useRef, useState } from 'react';
 import { validAmount } from '../lib/amount';
 import Assistant from './assistant';
+import CustomerTools from './customer';
+import StaffDashboard from './staff';
 
-type Entry = { id: string; direction: string; amount: string; status: string; created_at: string };
+type Entry = { id: string; transaction_id: string; direction: string; amount: string; status: string; created_at: string };
 const input = 'w-full rounded border p-2';
 const button = 'rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50';
 
 export default function Home() {
   const [token, setToken] = useState('');
+  const [role, setRole] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [amount, setAmount] = useState('');
@@ -51,8 +54,12 @@ export default function Home() {
   const login = (isNew: boolean) => run(async () => {
     if (isNew) await call('/auth/register', '', { email, password });
     const { token: t } = await call('/auth/login', '', { email, password });
-    await call('/wallet', t, {});
-    await refresh(t);
+    const me = await call('/auth/me', t);
+    if (me.role === 'customer') {
+      await call('/wallet', t, {});
+      await refresh(t);
+    }
+    setRole(me.role);
     setPassword('');
     setToken(t);
   });
@@ -86,6 +93,11 @@ export default function Home() {
           <button className={button} disabled={busy} onClick={() => login(false)}>Login</button>{' '}
           <button className={button} disabled={busy} onClick={() => login(true)}>Register</button>
         </section>
+      ) : role !== 'customer' ? (
+        <>
+          <StaffDashboard token={token} role={role} />
+          <button className="underline" onClick={logout}>Logout</button>
+        </>
       ) : (
         <section className="space-y-2">
           <p className="text-xl">Simulated balance: ₹{balance}</p>
@@ -105,6 +117,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <CustomerTools token={token} history={history} onPick={setToEmail} />
           <Assistant token={token} />
           <button className="underline" onClick={logout}>Logout</button>
         </section>
