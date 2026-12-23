@@ -49,7 +49,7 @@ export default function Assistant({ token }: { token: string }) {
           <p>{r.answer}</p>
           {r.documents.length > 0 && <p className="text-sm">Help pages searched: {r.documents.join(', ')}</p>}
           <details>
-            <summary>Data used ({r.sources.length} records), model: {r.provider}</summary>
+            <summary>Account data loaded ({r.sources.length} records), model: {r.provider}</summary>
             {r.sources.map((s) => <div key={s.entryId}>#{s.entryId} {s.direction} ₹{s.amount}</div>)}
           </details>
           {r.rated ? <span>Thanks for the feedback</span> : (
