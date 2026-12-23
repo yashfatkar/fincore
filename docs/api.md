@@ -10,6 +10,8 @@ Errors look like `{"error": "message"}`. Amounts are text, for example `"100.50"
 | GET /health, /ready | Anyone | |
 | POST /auth/register | Anyone | email, password (10 to 128). Creates a customer |
 | POST /auth/login | Anyone | Returns token, valid 30 minutes. 5 tries per 15 minutes |
+| POST /auth/login/otp | Anyone with a challenge | challengeId, code. 5 minutes, 5 tries, one use |
+| POST /auth/mfa | Logged in | enabled, password |
 | GET /auth/me, POST /auth/logout | Logged in | |
 | POST /wallet, GET /wallet, GET /wallet/history | Customer | History shows last 20 |
 | POST /wallet/deposit | Customer | amount. Needs `Idempotency-Key`. Fake money |

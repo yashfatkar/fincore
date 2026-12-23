@@ -101,6 +101,45 @@ paths:
           application/json:
             schema: *id001
       security: []
+  /auth/login/otp:
+    post:
+      summary: Second login step with the practice code. 5 minutes, 5 tries, one use
+      tags:
+      - auth
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challengeId, code]
+              properties:
+                challengeId: {type: string, format: uuid}
+                code: {type: string, pattern: '^\d{6}$'}
+      responses:
+        '200': {description: Token}
+        '400': {description: Bad input}
+        '401': {description: Wrong or expired code}
+  /auth/mfa:
+    post:
+      summary: Turn practice OTP on or off
+      tags:
+      - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled, password]
+              properties:
+                enabled: {type: boolean}
+                password: {type: string}
+      responses:
+        '204': {description: Saved}
+        '401': {description: Login required}
+        '403': {description: Wrong password}
   /auth/me:
     get:
       summary: Current user

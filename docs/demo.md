@@ -8,9 +8,15 @@
 5. Admin: click "Return money".
 6. Customer 1: show balance 100 and status refunded.
 
+## Practice OTP
+Log in, open "Security: practice OTP" and turn it on. At the next login, read the mock SMS:
+```powershell
+docker compose exec db psql -U fincore -d fincore -c "SELECT message FROM notifications WHERE channel='sms' ORDER BY id DESC LIMIT 1"
+```
+
 ## Automatic checks
 ```powershell
-foreach ($s in "demo","pay-demo","ai-demo","staff-demo") {
+foreach ($s in "demo","pay-demo","ai-demo","staff-demo","mfa-demo") {
   docker compose cp "api/scripts/$s.js" "api:/app/$s.js"
   docker compose exec api node "$s.js"
 }

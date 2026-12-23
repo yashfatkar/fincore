@@ -44,6 +44,7 @@ jobs:
           node pay-demo.js
           node ai-demo.js
           node staff-demo.js
+          node mfa-demo.js
 
   analytics:
     runs-on: ubuntu-latest

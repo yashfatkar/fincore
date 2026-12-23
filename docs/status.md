@@ -7,7 +7,7 @@ This is a partial implementation. "Basic" means it works but does not meet the w
 | 1 | Frontend | Basic. No financial reports, TanStack Query or schema validation library |
 | 2 | REST APIs | Basic. No statement API |
 | 3 | Ledger database | Basic. Holds unused; no embeddings or retrieval |
-| 4 | Identity | Basic. No MFA, refresh tokens or AI threat tests |
+| 4 | Identity | Basic. Practice OTP with mock SMS (optional per user). No refresh tokens or AI threat tests |
 | 5 | Python calculations | Basic. No data pipeline |
 | 6 | Risk analytics | Basic. Not connected to wallet data, no login check |
 | 7 | Transfer engine | Basic. No agent workflow |
