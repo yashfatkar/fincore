@@ -2,6 +2,8 @@ import express from 'express';
 import { authRoutes } from './auth.js';
 import { walletRoutes } from './wallet.js';
 import { paymentRoutes, webhookRoutes } from './payments.js';
+import { assistantRoutes } from './assistant.js';
+import { pickProvider } from './providers.js';
 
 export function createApp(db) {
   const app = express();
@@ -20,6 +22,7 @@ export function createApp(db) {
   app.use('/auth', authRoutes(db));
   app.use('/wallet', walletRoutes(db));
   app.use('/payments', paymentRoutes(db));
+  app.use('/assistant', assistantRoutes(db, pickProvider(process.env), process.env.AI_ENABLED !== 'false'));
   // Never show stack traces to users
   app.use((err, req, res, next) => {
     const status = err.status ?? 500;

@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { validAmount } from '../lib/amount';
+import Assistant from './assistant';
 
 type Entry = { id: string; direction: string; amount: string; status: string; created_at: string };
 const input = 'w-full rounded border p-2';
@@ -104,6 +105,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <Assistant token={token} />
           <button className="underline" onClick={logout}>Logout</button>
         </section>
       )}
