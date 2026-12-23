@@ -8,6 +8,7 @@ A practice digital wallet, ledger and payment platform. **All money is simulated
 - [API](docs/api.md)
 - [Demo steps](docs/demo.md)
 - [AI safety and evaluation](docs/ai-evaluation.md)
+- [Incident drill](docs/incident-report.md)
 - [Status and limitations](docs/status.md)
 
 ## Run it (Windows PowerShell)

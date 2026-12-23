@@ -18,7 +18,7 @@ This is a partial implementation. "Basic" means it works but does not meet the w
 | 12 | Testing | Basic. Ledger tests and a 15 case evaluation of the mock assistant |
 | 13 | API contracts | Basic. OpenAPI files and Postman collection. OpenAPI is written by hand, not generated from the Express code |
 | 14 | Deployment | Not started |
-| 15 | Incident simulation | Not started |
+| 15 | Incident simulation | Basic local drill. No latency drill or automatic alerts |
 
 ## Known limitations
 - The AI assistant is a keyword mock. The real-model option is untested.
