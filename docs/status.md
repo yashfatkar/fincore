@@ -16,7 +16,7 @@ This is a partial implementation. "Basic" means it works but does not meet the w
 | 10 | Git governance | Commits only. No branch protection, reviews or tags |
 | 11 | CI/CD | Tests and dependency audit. No secret or image scan, approvals or rollback |
 | 12 | Testing | Basic. No AI evaluation set |
-| 13 | API contracts | This document. No OpenAPI for Express, no Postman collection |
+| 13 | API contracts | Basic. OpenAPI files and Postman collection. OpenAPI is written by hand, not generated from the Express code |
 | 14 | Deployment | Not started |
 | 15 | Incident simulation | Not started |
 

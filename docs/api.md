@@ -1,5 +1,7 @@
 # API
 
+Machine-readable files: [OpenAPI for the API](openapi.yaml), [OpenAPI for the Python service](openapi-analytics.json), [Postman collection](fincore.postman_collection.json).
+
 Base address: `http://localhost:4000`. Send `Authorization: Bearer <token>` after login.
 Errors look like `{"error": "message"}`. Amounts are text, for example `"100.50"`.
 
@@ -33,3 +35,8 @@ Body: `{"id": "...", "type": "payment.succeeded" or "payment.failed", "intentId"
 
 ## Python service (port 8000)
 `/calc/fee`, `/calc/interest`, `/calc/statement`, `/calc/reconcile`, `/risk/flags`. Full schema at `/docs`. It has no login check yet.
+
+## Using the Postman collection
+1. Import the file.
+2. In the collection's Variables, set `webhookSecret` (from your `.env`) and `adminPassword` (your finance admin). Do not save or export real values into Git.
+3. Run the collection from top to bottom. It creates new practice users each time.
