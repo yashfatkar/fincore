@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { requireUser } from './auth.js';
+import { searchDocuments } from './retrieval.js';
 
 const PROMPT_VERSION = 'assistant.v1';
 const PROMPT = readFileSync(new URL(`./prompts/${PROMPT_VERSION}.txt`, import.meta.url), 'utf8');
@@ -35,6 +36,7 @@ export function assistantRoutes(db, provider, enabled) {
 
     const requestId = randomUUID();
     const data = await loadData(db, req.user.id);
+    data.documents = await searchDocuments(db, question, req.user.role);
     const log = (status) => db.query(`INSERT INTO ai_requests (id, user_id, provider, prompt_version, status, latency_ms)
       VALUES ($1,$2,$3,$4,$5,$6)`, [requestId, req.user.id, provider.name, PROMPT_VERSION, status, Date.now() - now]);
     let answer;
@@ -47,6 +49,7 @@ export function assistantRoutes(db, provider, enabled) {
     }
     await log('ok');
     res.json({ requestId, answer, provider: provider.name,
+      documents: [...new Set(data.documents.map((d) => d.title))],
       sources: data.transactions.map((t) => ({ entryId: t.id, direction: t.direction, amount: t.amount })) });
   }));
 

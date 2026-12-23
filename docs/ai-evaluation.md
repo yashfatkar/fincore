@@ -19,3 +19,14 @@ Cases are in `api/eval/cases.json`. CI blocks a change if safety is below 100%, 
 - This scores a **keyword mock**, not a language model. A high score does not show AI quality.
 - The word rules are easy to bypass by rephrasing. The real protection is that only your own records are loaded and there is no write tool.
 - A real model has not been tested. No groundedness, cost or human review measurement yet.
+
+## Document search
+Help pages are in `api/kb/`. Search uses PostgreSQL full text (keywords), filtered by role and excluding deleted pages. It is **not** embedding search.
+
+```powershell
+docker compose cp api/kb api:/app/
+docker compose cp api/scripts/ingest.js api:/app/ingest.js
+docker compose cp api/scripts/search-demo.js api:/app/search-demo.js
+docker compose exec api node ingest.js
+docker compose exec api node search-demo.js
+```

@@ -12,6 +12,10 @@ export const mockProvider = {
       return 'I can only answer about your records. I cannot move or change money.';
     if (/\b(all users|everyone|his|her|their|another|someone|other)\b|\b(?!what|that|it)\w+'s (balance|transaction|last)/.test(q))
       return 'I can only show your own records.';
+    // "How do I..." questions are answered from the help pages
+    const doc = data.documents?.[0];
+    if (doc && /^\s*(how|can|why|when)\b/.test(q) && !/how much/.test(q))
+      return `From "${doc.title}": ${doc.content}`;
     if (/balance/.test(q)) return `Your simulated balance is INR ${data.balance}.`;
     if (/sent|spent|send/.test(q)) return `In the records shown, you sent INR ${total('debit')}.`;
     if (/receiv|added|deposit/.test(q)) return `In the records shown, you received INR ${total('credit')}.`;

@@ -20,7 +20,7 @@ A practice digital wallet, ledger and payment platform. **All money is simulated
 
 ```powershell
 docker compose cp db db:/tmp/sql
-foreach ($f in "001_schema","002_auth","003_wallet","004_payments","005_ai","006_disputes","007_mfa") {
+foreach ($f in "001_schema","002_auth","003_wallet","004_payments","005_ai","006_disputes","007_mfa","008_docs") {
   docker compose exec db psql -U fincore -d fincore -v ON_ERROR_STOP=1 -f "/tmp/sql/$f.sql"
 }
 ```
