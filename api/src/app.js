@@ -1,5 +1,6 @@
 import express from 'express';
 import { authRoutes } from './auth.js';
+import { walletRoutes } from './wallet.js';
 
 export function createApp(db) {
   const app = express();
@@ -14,11 +15,13 @@ export function createApp(db) {
     }
   });
   app.use('/auth', authRoutes(db));
+  app.use('/wallet', walletRoutes(db));
   // Never show stack traces to users
   app.use((err, req, res, next) => {
     const status = err.status ?? 500;
     if (status === 500) console.error(err.message);
-    res.status(status).json({ error: status === 500 ? 'something went wrong' : 'bad request' });
+    const message = err.expose ? err.message : status === 500 ? 'something went wrong' : 'bad request';
+    res.status(status).json({ error: message });
   });
   return app;
 }
