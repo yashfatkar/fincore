@@ -43,6 +43,7 @@ jobs:
           node demo.js
           node pay-demo.js
           node ai-demo.js
+          node staff-demo.js
 
   analytics:
     runs-on: ubuntu-latest

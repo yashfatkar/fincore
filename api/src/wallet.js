@@ -74,7 +74,7 @@ export function walletRoutes(db) {
 
   router.get('/history', safe(async (req, res) => {
     const id = await walletId(db, req.user.id);
-    const { rows } = await db.query(`SELECT e.id, e.direction, e.amount, e.created_at, t.status
+    const { rows } = await db.query(`SELECT e.id, e.transaction_id, e.direction, e.amount, e.created_at, t.status
       FROM ledger_entries e JOIN transactions t ON t.id = e.transaction_id
       WHERE e.account_id = $1 ORDER BY e.id DESC LIMIT 20`, [id]);
     res.json(rows);
