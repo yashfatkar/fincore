@@ -1,0 +1,28 @@
+# Status and limitations
+
+This is a partial implementation. "Basic" means it works but does not meet the whole assessment.
+
+| # | Assessment | Status |
+|---|---|---|
+| 1 | Frontend | Basic. No financial reports, TanStack Query or schema validation library |
+| 2 | REST APIs | Basic. No statement API |
+| 3 | Ledger database | Basic. Holds unused; no embeddings or retrieval |
+| 4 | Identity | Basic. No MFA, refresh tokens or AI threat tests |
+| 5 | Python calculations | Basic. No data pipeline |
+| 6 | Risk analytics | Basic. Not connected to wallet data, no login check |
+| 7 | Transfer engine | Basic. No agent workflow |
+| 8 | Integrations | Mock provider, email and SMS. No tool calling or MCP |
+| 9 | Containers | Basic. No workers or resource limits |
+| 10 | Git governance | Commits only. No branch protection, reviews or tags |
+| 11 | CI/CD | Tests and dependency audit. No secret or image scan, approvals or rollback |
+| 12 | Testing | Basic. No AI evaluation set |
+| 13 | API contracts | This document. No OpenAPI for Express, no Postman collection |
+| 14 | Deployment | Not started |
+| 15 | Incident simulation | Not started |
+
+## Known limitations
+- The AI assistant is a keyword mock. The real-model option is untested.
+- Rate limits are kept in memory and reset when the API restarts.
+- Tables are created by hand; there is no migration tool.
+- Redis runs but is not used.
+- No password reset. The login token is lost on page refresh.

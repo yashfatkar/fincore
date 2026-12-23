@@ -1,11 +1,46 @@
-# FinCore (practice project, fake money only)
+# FinCore
 
-## Run
-1. Install Docker Desktop.
-2. Copy `.env.example` to `.env` and change the password.
-3. `docker compose up --build`
-4. Open http://localhost:4000/health, http://localhost:4000/ready and http://localhost:8000/health
+A practice digital wallet, ledger and payment platform. **All money is simulated.** Never enter real bank details or personal data.
 
-## Test
-- API: `cd api && npm install && npm test`
-- Python: `cd analytics && pip install -r requirements.txt && python -m pytest`
+## Documentation
+- [Architecture](docs/architecture.md)
+- [Database](docs/database.md)
+- [API](docs/api.md)
+- [Demo steps](docs/demo.md)
+- [Status and limitations](docs/status.md)
+
+## Run it (Windows PowerShell)
+1. Install and open Docker Desktop.
+2. Copy the settings file: `copy .env.example .env`
+3. In `.env`, set `POSTGRES_PASSWORD` (letters and numbers only) and a long random `PAYMENT_WEBHOOK_SECRET`.
+4. Start: `docker compose up --build -d`
+5. **First time only**, create the tables, in this order:
+
+```powershell
+docker compose cp db db:/tmp/sql
+foreach ($f in "001_schema","002_auth","003_wallet","004_payments","005_ai","006_disputes") {
+  docker compose exec db psql -U fincore -d fincore -v ON_ERROR_STOP=1 -f "/tmp/sql/$f.sql"
+}
+```
+
+| Address | What it is |
+|---|---|
+| http://localhost:3000 | Web app |
+| http://localhost:4000/ready | API and database check |
+| http://localhost:8000/docs | Python service (interactive) |
+
+Stop with `docker compose down`. Your data stays in a Docker volume.
+
+## Tests
+```powershell
+docker run --rm -v "${PWD}/api:/app" -w /app node:22-alpine sh -c "npm ci && npm test"
+docker run --rm -v "${PWD}/analytics:/app" -w /app python:3.12-slim sh -c "pip install -q -r requirements.txt && python -m pytest -q"
+docker run --rm -v "${PWD}/web:/app" -w /app node:22-alpine sh -c "npm ci --legacy-peer-deps && npm test"
+```
+Checks against the running app: see [Demo steps](docs/demo.md). GitHub Actions runs the tests on every push to `main`.
+
+## Make a staff account
+Register the email in the web app, then:
+```powershell
+docker compose exec db psql -U fincore -d fincore -c "UPDATE users SET role='finance_admin' WHERE email='admin@example.com'"
+```
