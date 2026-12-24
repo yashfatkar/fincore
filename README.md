@@ -46,3 +46,16 @@ Register the email in the web app, then:
 ```powershell
 docker compose exec db psql -U fincore -d fincore -c "UPDATE users SET role='finance_admin' WHERE email='admin@example.com'"
 ```
+
+## Live demo
+https://fincore-web-ygbs.onrender.com (practice app; the first visit may take about a minute)
+
+## Screenshots
+### Login
+![Login](docs/screenshots/login.png)
+### Wallet
+![Wallet](docs/screenshots/wallet.png)
+### Assistant
+![Assistant](docs/screenshots/assistant.png)
+### Automatic tests
+![GitHub Actions](docs/screenshots/actions.png)
